@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Start Earning Online — Micro-Tasks, GPT &amp; CPA Offers Guide</title>
+  <style>
+    /* ==========================================================================
+       1. BASE RESET & DESIGN TOKENS (Scoped safely for Blogger compatibility)
+       ========================================================================== */
+    :root {
+      --bg-body: #0b1120;
+      --bg-card: #111827;
+      --bg-card-hover: #172033;
+      --bg-slot: #0f172a;
+      --border-subtle: #1f2937;
+      --border-dashed: #334155;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent-green: #10b981;
+      --accent-green-dark: #059669;
+      --accent-blue: #3b82f6;
+      --accent-indigo: #6366f1;
+      --accent-amber: #f59e0b;
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --radius-sm: 6px;
+      --shadow-card: 0 10px 25px -5px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .earn-page-wrapper {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* ==========================================================================
+       2. ANIMATIONS (Lightweight GIF-style effects using pure CSS)
+       ========================================================================== */
+    @keyframes pulseGlow {
+      0%, 100% {
+        box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55);
+        transform: scale(1);
+      }
+      50% {
+        box-shadow: 0 0 18px 4px rgba(16, 185, 129, 0.35);
+        transform: scale(1.02);
+      }
+    }
+
+    @keyframes shimmerSweep {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(100%); }
+    }
+
+    @keyframes floatBadge {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-3px); }
+    }
+
+    /* ==========================================================================
+       3. HORIZONTAL BANNERS (#1 SPROUTGIGS & #2 TIMEBUCKS)
+       ========================================================================== */
+    .h-banner {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 18px 26px;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: var(--shadow-card);
+      margin-bottom: 20px;
+    }
+
+    /* Subtle animated shimmer streak across the banner */
+    .h-banner::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        110deg,
+        transparent 30%,
+        rgba(255, 255, 255, 0.08) 50%,
+        transparent 70%
+      );
+      animation: shimmerSweep 4.5s infinite;
+      pointer-events: none;
+    }
+
+    .h-banner--sprout {
+      background: linear-gradient(135deg, #064e3b 0%, #0f172a 55%, #1e3a8a 100%);
+      border-color: rgba(16, 185, 129, 0.45);
+    }
+
+    .h-banner--timebucks {
+      margin-top: 24px;
+      margin-bottom: 8px;
+      background: linear-gradient(135deg, #1e1b4b 0%, #0f172a 55%, #064e3b 100%);
+      border-color: rgba(59, 130, 246, 0.45);
+    }
+
+    .h-banner__content {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .h-banner__eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      width: fit-content;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-green);
+      background: rgba(16, 185, 129, 0.14);
+      padding: 3px 10px;
+      border-radius: 999px;
+      animation: floatBadge 3s ease-in-out infinite;
+    }
+
+    .h-banner--timebucks .h-banner__eyebrow {
+      color: #60a5fa;
+      background: rgba(59, 130, 246, 0.16);
+    }
+
+    .h-banner__title {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+    }
+
+    .h-banner__desc {
+      font-size: 14px;
+      color: #cbd5e1;
+    }
+
+    .btn-cta {
+      position: relative;
+      z-index: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 24px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 800;
+      white-space: nowrap;
+      color: #052e16;
+      background: linear-gradient(135deg, #34d399 0%, #10b981 100%);
+      transition: transform 0.2s ease, filter 0.2s ease;
+      animation: pulseGlow 2.4s infinite;
+      cursor: pointer;
+    }
+
+    .btn-cta:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    .btn-cta--blue {
+      color: #eff6ff;
+      background: linear-gradient(135deg, #3b82f6 0%, #6366f1 100%);
+      box-shadow: 0 0 18px rgba(59, 130, 246, 0.35);
+      animation: none;
+    }
+
+    .btn-cta--blue:hover {
+      box-shadow: 0 0 24px rgba(59, 130, 246, 0.55);
+    }
+
+    /* ==========================================================================
+       4. 3-COLUMN DESKTOP GRID (Matches handwritten layout sketch)
+       ========================================================================== */
+    .layout-grid {
+      display: grid;
+      grid-template-columns: 180px minmax(0, 1fr) 180px;
+      gap: 18px;
+      align-items: start;
+    }
+
+    /* Left & Right Vertical Skyscraper Banners (#3 & #4) */
+    .rail-col {
+      position: sticky;
+      top: 16px;
+    }
+
+    .v-banner {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 560px;
+      padding: 18px 14px;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(180deg, #172033 0%, #0f172a 100%);
+      border: 1px solid var(--border-subtle);
+      text-align: center;
+      box-shadow: var(--shadow-card);
+      transition: border-color 0.25s ease, transform 0.25s ease;
+    }
+
+    .v-banner:hover {
+      border-color: var(--accent-blue);
+      transform: translateY(-2px);
+    }
+
+    .v-banner__tag {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-amber);
+      background: rgba(245, 158, 11, 0.14);
+      padding: 4px 8px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .v-banner__icon {
+      font-size: 34px;
+      margin: 12px 0;
+    }
+
+    .v-banner__title {
+      font-size: 17px;
+      font-weight: 800;
+      line-height: 1.3;
+      color: #ffffff;
+      margin-bottom: 10px;
+    }
+
+    .v-banner__text {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .v-banner__perk {
+      font-size: 12px;
+      font-weight: 600;
+      color: #34d399;
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.25);
+      border-radius: var(--radius-sm);
+      padding: 8px;
+      margin-bottom: 16px;
+    }
+
+    .v-banner__btn {
+      display: block;
+      width: 100%;
+      padding: 11px 10px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 700;
+      color: #ffffff;
+      background: linear-gradient(135deg, var(--accent-blue), var(--accent-indigo));
+      transition: filter 0.2s ease;
+    }
+
+    .v-banner__btn:hover {
+      filter: brightness(1.12);
+    }
+
+    .v-banner__size-note {
+      display: block;
+      margin-top: 10px;
+      font-size: 10px;
+      color: #64748b;
+    }
+
+    /* ==========================================================================
+       5. CENTER ARTICLE AREA (Online Earning Post + CPA / Adsterra Slots)
+       ========================================================================== */
+    .post-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .disclosure-bar {
+      font-size: 12px;
+      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.03);
+      border-left: 3px solid var(--accent-blue);
+      padding: 8px 12px;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      margin-bottom: 20px;
+    }
+
+    /* CPA / Adsterra Ad Slot Cards */
+    .ad-slot {
+      position: relative;
+      background-color: var(--bg-slot);
+      border: 1px dashed var(--border-dashed);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      margin: 22px 0;
+      text-align: center;
+    }
+
+    .ad-slot__label {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #64748b;
+      background: #1e293b;
+      padding: 2px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .ad-slot__offer-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #f1f5f9;
+      margin-bottom: 6px;
+    }
+
+    .ad-slot__offer-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .ad-slot__btn {
+      display: inline-block;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #052e16;
+      background: var(--accent-green);
+      transition: filter 0.2s ease;
+    }
+
+    .ad-slot__btn:hover {
+      filter: brightness(1.1);
+    }
+
+    /* Typography inside post */
+    .post-title {
+      font-size: 30px;
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+      margin-bottom: 12px;
+    }
+
+    .post-subtitle {
+      font-size: 16px;
+      color: #cbd5e1;
+      margin-bottom: 20px;
+    }
+
+    .trust-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .trust-badge {
+      font-size: 12px;
+      font-weight: 600;
+      color: #e2e8f0;
+      background: #1e293b;
+      border: 1px solid #334155;
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    .section-heading {
+      font-size: 20px;
+      font-weight: 700;
+      color: #f8fafc;
+      margin: 26px 0 12px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .post-card p {
+      color: #cbd5e1;
+      margin-bottom: 14px;
+      font-size: 15px;
+    }
+
+    /* Step-by-step earning cards */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin: 18px 0 24px;
+    }
+
+    .step-box {
+      background: #0f172a;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 16px;
+    }
+
+    .step-box__num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      font-size: 13px;
+      font-weight: 800;
+      background: rgba(16, 185, 129, 0.16);
+      color: var(--accent-green);
+      margin-bottom: 10px;
+    }
+
+    .step-box h3 {
+      font-size: 15px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 6px;
+    }
+
+    .step-box p {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 0;
+    }
+
+    /* FAQ Accordion */
+    .faq-item {
+      background: #0f172a;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin-bottom: 10px;
+    }
+
+    .faq-item summary {
+      font-size: 15px;
+      font-weight: 700;
+      color: #f8fafc;
+      cursor: pointer;
+      list-style: none;
+    }
+
+    .faq-item summary::after {
+      content: "+";
+      float: right;
+      color: var(--accent-green);
+      font-weight: 800;
+    }
+
+    .faq-item[open] summary::after {
+      content: "−";
+    }
+
+    .faq-item p {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-top: 10px;
+      margin-bottom: 0;
+    }
+
+    /* Footer */
+    .page-footer {
+      text-align: center;
+      font-size: 12px;
+      color: #64748b;
+      padding: 20px 10px 8px;
+    }
+
+    /* ==========================================================================
+       6. RESPONSIVE MOBILE & TABLET LAYOUT
+       ========================================================================== */
+    @media (max-width: 960px) {
+      .layout-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      /* Put main post first, then the two sidebars side-by-side underneath */
+      .post-card {
+        grid-column: 1 / -1;
+        order: 1;
+        padding: 20px;
+      }
+
+      .rail-left {
+        order: 2;
+      }
+
+      .rail-right {
+        order: 3;
+      }
+
+      .rail-col {
+        position: static;
+      }
+
+      .v-banner {
+        min-height: auto;
+        padding: 16px;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .h-banner {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 18px;
+      }
+
+      .btn-cta {
+        width: 100%;
+      }
+
+      .h-banner__title {
+        font-size: 19px;
+      }
+
+      .post-title {
+        font-size: 24px;
+      }
+
+      .steps-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .layout-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="earn-page-wrapper">
+
+    <!-- ======================================================================
+         BANNER #1: TOP HORIZONTAL BANNER (SPROUTGIGS)
+         ====================================================================== -->
+    <header>
+      <div class="h-banner h-banner--sprout">
+        <div class="h-banner__content">
+          <span class="h-banner__eyebrow">🔥 #1 Recommended Micro-Task Platform</span>
+          <h2 class="h-banner__title">Earn Daily on Sproutgigs — Simple Online Jobs</h2>
+          <p class="h-banner__desc">Complete quick signups, social follows, and micro-tasks from your phone or PC. Fast payouts worldwide.</p>
+        </div>
+        <!-- PASTE YOUR SPROUTGIGS REFERRAL LINK BELOW -->
+        <a href="https://sproutgigs.com/u/Shahbaz6-t-9?a=5408b0e5" target="_blank" rel="nofollow sponsored noopener" class="btn-cta">
+          Start Micro-Tasks &amp; Earn Now →
+        </a>
+      </div>
+    </header>
+
+    <!-- ======================================================================
+         3-COLUMN DESKTOP GRID (LEFT RAIL | CENTER POST | RIGHT RAIL)
+         ====================================================================== -->
+    <main class="layout-grid">
+
+      <!-- BANNER #3: LEFT VERTICAL SKYSCRAPER (CPA / DIRECT LINK) -->
+      <aside class="rail-col rail-left" aria-label="Left Sponsor Offer">
+        <div class="v-banner">
+          <div>
+            <span class="v-banner__tag">Left Ad Space • Coming Soon</span>
+            <div class="v-banner__icon">📢</div>
+            <h3 class="v-banner__title">Advertisement Space</h3>
+            <p class="v-banner__text">This space is reserved for a future CPA or affiliate banner.</p>
+            <div class="v-banner__perk">✔ No link added yet</div>
+          </div>
+          <div>
+            <span class="v-banner__size-note">Skyscraper Slot (160×600) • Reserved</span>
+          </div>
+        </div>
+      </aside>
+
+      <!-- CENTER CONTENT AREA: ONLINE EARNING POST + ADSTERRA / CPA SLOTS -->
+      <article class="post-card">
+
+        <!-- Brief Affiliate Disclosure -->
+        <div class="disclosure-bar">
+          <strong>Disclosure:</strong> This page contains affiliate/referral links and sponsored CPA offers. If you sign up through our links, we may earn a small commission at zero extra cost to you.
+        </div>
+
+        <!-- Main Article Headline -->
+        <h1 class="post-title">How Beginners Earn Extra Money Online Using Micro-Tasks, GPT Sites &amp; CPA Offers</h1>
+        <p class="post-subtitle">No experience or investment required. Here is a simple, honest breakdown of how to turn spare daily minutes into real online earnings.</p>
+
+        <div class="trust-badges">
+          <span class="trust-badge">✅ 100% Free to Start</span>
+          <span class="trust-badge">📱 Phone &amp; PC Friendly</span>
+          <span class="trust-badge">🌍 Global Payout Options</span>
+        </div>
+
+        <p>
+          Starting online doesn't require building a huge website or paying for expensive courses. Thousands of beginners start with <strong>micro-task platforms</strong> (like Sproutgigs) and <strong>Get-Paid-To (GPT) sites</strong> (like Timebucks), combining them with simple <strong>CPA lead offers</strong> to build their first consistent payout.
+        </p>
+
+        <h2 class="section-heading">3 Simple Steps to Get Your First Payout</h2>
+        <div class="steps-grid">
+          <div class="step-box">
+            <span class="step-box__num">1</span>
+            <h3>Create Free Accounts</h3>
+            <p>Sign up on trusted platforms like Sproutgigs (top banner) and Timebucks (bottom banner) using a valid email.</p>
+          </div>
+          <div class="step-box">
+            <span class="step-box__num">2</span>
+            <h3>Pick Fast, Clear Tasks</h3>
+            <p>Start with easy categories: account signups, content engagement, short surveys, and verified app trials.</p>
+          </div>
+          <div class="step-box">
+            <span class="step-box__num">3</span>
+            <h3>Stay Consistent Daily</h3>
+            <p>Focus on tasks with high approval rates and withdraw once you hit the minimum payout threshold.</p>
+          </div>
+        </div>
+
+        <!-- ================================================================
+             ADS IN THE MID: FEATURED LEAD-GEN / ADSTERRA SLOT
+             ================================================================ -->
+        <div class="ad-slot">
+          <span class="ad-slot__label">Featured Lead Offer • Mid Post</span>
+          <!-- PASTE ADSTERRA / MID-POST CPA CODE HERE (Remove the fallback box below if using a script tag) -->
+          <div class="ad-slot__offer-title">Bonus Earning Opportunity: Fast Signup Offer</div>
+          <p class="ad-slot__offer-desc">Limited daily spots available. Takes under 2 minutes to complete from any device.</p>
+          <a href="https://asiafilm.org/4/6e3918f437313c1dc28484e98fbe7a75" target="_blank" rel="nofollow sponsored noopener" class="ad-slot__btn">
+            Claim Bonus Access →
+          </a>
+        </div>
+
+        <h2 class="section-heading">Why Combine Micro-Tasks with GPT &amp; CPA Offers?</h2>
+        <p>
+          Relying on just one site means you sometimes run out of high-paying jobs. By rotating between <strong>Sproutgigs</strong> for quick micro-jobs, <strong>Timebucks</strong> for daily surveys/clicks/videos, and the <strong>featured offers in the sidebars</strong>, you always have fresh tasks available whenever you log in.
+        </p>
+
+        <h2 class="section-heading">Quick FAQ for Beginners</h2>
+        <details class="faq-item" open>
+          <summary>Do I need to pay anything to join these platforms?</summary>
+          <p>No. Every referral platform listed on this page is completely free to join. Never pay a fee to unlock a basic earning account.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How much time do I need each day?</summary>
+          <p>Most beginners spend 30 to 60 minutes a day completing quick micro-tasks and daily check-ins. Earnings depend on your consistency and the offers available in your region.</p>
+        </details>
+        <details class="faq-item">
+          <summary>How do payouts work?</summary>
+          <p>Each platform sets its own minimum withdrawal amount and supported methods (such as crypto, Payeer, Airtm, or e-wallets). Check the wallet/payout tab inside your dashboard after signing up.</p>
+        </details>
+
+        <!-- ================================================================
+             POST END: ADSTERRA / CPA OFFER SLOT #2
+             ================================================================ -->
+        <div class="ad-slot">
+          <span class="ad-slot__label">Sponsored Offer • Post End</span>
+          <!-- PASTE ADSTERRA / CPA CODE #2 HERE (Remove the fallback box below if using a script tag) -->
+          <div class="ad-slot__offer-title">Ready for More Daily Tasks? Check This Direct Offer</div>
+          <p class="ad-slot__offer-desc">Click below to view the latest high-converting CPA offer updated for today.</p>
+          <a href="https://asiafilm.org/4/6e3918f437313c1dc28484e98fbe7a75" target="_blank" rel="nofollow sponsored noopener" class="ad-slot__btn">
+            Open Direct Offer →
+          </a>
+        </div>
+
+      </article>
+
+      <!-- BANNER #4: RIGHT VERTICAL SKYSCRAPER (CPA / REFERRAL) -->
+      <aside class="rail-col rail-right" aria-label="Right Sponsor Offer">
+        <div class="v-banner">
+          <div>
+            <span class="v-banner__tag">Sponsored Link • Adsterra</span>
+            <div class="v-banner__icon">⚡</div>
+            <h3 class="v-banner__title">Discover More Online Offers</h3>
+            <p class="v-banner__text">Explore this sponsored destination and review its content before proceeding.</p>
+            <div class="v-banner__perk">✔ Sponsored external link</div>
+          </div>
+          <div>
+            <a href="https://asiafilm.org/4/6e3918f437313c1dc28484e98fbe7a75" target="_blank" rel="nofollow sponsored noopener" class="v-banner__btn">
+              Visit Sponsored Link →
+            </a>
+            <span class="v-banner__size-note">Skyscraper Slot (160×600)</span>
+          </div>
+        </div>
+      </aside>
+
+    </main>
+
+    <!-- ======================================================================
+         BANNER #2: BOTTOM HORIZONTAL BANNER (TIMEBUCKS)
+         ====================================================================== -->
+    <footer>
+      <div class="h-banner h-banner--timebucks">
+        <div class="h-banner__content">
+          <span class="h-banner__eyebrow">⭐ #2 Daily Rewards &amp; Surveys</span>
+          <h2 class="h-banner__title">Get Paid for What You Already Do Online on Timebucks</h2>
+          <p class="h-banner__desc">Earn with surveys, viewing content, micro-tasks, and daily streaks. Free global signup with weekly payouts.</p>
+        </div>
+        <!-- PASTE YOUR TIMEBUCKS REFERRAL LINK BELOW -->
+        <a href="https://timebucks.com/?refID=231083095" target="_blank" rel="nofollow sponsored noopener" class="btn-cta btn-cta--blue">
+          Join Timebucks Free →
+        </a>
+      </div>
+
+      <p class="page-footer">
+        Earnings are not guaranteed and vary by location, effort, and offer availability. Always review each platform's terms before participating.
+      </p>
+    </footer>
+
+  </div>
+
+</body>
+</html>
